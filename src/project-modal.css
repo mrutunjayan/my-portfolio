@@ -1,0 +1,254 @@
+.project-modal-close:focus-visible,
+.project-modal-links a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.project-modal-backdrop {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(15, 17, 20, .78);
+  backdrop-filter: blur(7px);
+}
+
+.project-modal {
+  width: min(840px, 100%);
+  max-height: min(88vh, 900px);
+  max-height: min(88dvh, 900px);
+  overflow: auto;
+  padding: clamp(22px, 4vw, 42px);
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 30px 100px rgba(0, 0, 0, .48);
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.project-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.project-modal-header .eyebrow {
+  margin: 0 0 9px;
+}
+
+.project-modal-type {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.project-modal-close {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color .2s, border-color .2s;
+}
+
+.project-modal-close:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.project-modal h2 {
+  margin: 27px 0 9px;
+  font: 600 clamp(2rem, 4vw, 3.25rem)/1.08 var(--serif);
+  letter-spacing: -.06em;
+}
+
+.project-modal-overview {
+  max-width: 680px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.project-modal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.project-modal-section {
+  min-width: 0;
+  padding: 18px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.project-modal-section h3 {
+  margin: 0 0 12px;
+  color: var(--text);
+  font: 600 16px var(--serif);
+}
+
+.project-modal-features {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 17px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.project-modal-features li::marker {
+  color: var(--accent);
+}
+
+.project-modal-pending,
+.project-modal-architecture p,
+.project-modal-problem p,
+.project-modal-challenges p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.project-modal-section .tag-list {
+  margin-top: 0;
+}
+
+.project-modal-problem,
+.project-modal-architecture,
+.project-modal-challenges,
+.project-modal-screenshots {
+  grid-column: 1 / -1;
+}
+
+.project-modal-images {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.project-modal-images img {
+  display: block;
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+
+.project-modal-image-placeholder {
+  min-height: 130px;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  color: var(--quiet);
+  background:
+    linear-gradient(135deg, transparent 49.7%, var(--line) 50%, transparent 50.3%),
+    linear-gradient(45deg, transparent 49.7%, var(--line) 50%, transparent 50.3%),
+    var(--bg);
+  border: 1px dashed var(--line);
+  text-align: center;
+  font: 11px var(--mono);
+}
+
+.project-modal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.project-modal-links a,
+.project-modal-links span {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+}
+
+.project-modal-links a:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.project-modal-links .project-modal-live-demo {
+  color: var(--bg);
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.project-modal-links .project-modal-live-demo:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 72%, var(--panel));
+}
+
+.project-modal-links a svg:last-child {
+  color: var(--quiet);
+}
+
+@media (max-width: 600px) {
+  .project-modal-backdrop {
+    align-items: end;
+    padding: 10px;
+  }
+
+  .project-modal {
+    max-height: 92dvh;
+    padding: 22px 18px;
+  }
+
+  .project-modal-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .project-modal-architecture,
+  .project-modal-problem,
+  .project-modal-challenges,
+  .project-modal-screenshots {
+    grid-column: auto;
+  }
+
+  .project-modal-section {
+    padding: 15px;
+  }
+
+  .project-modal-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .project-modal-links a,
+  .project-modal-links span {
+    justify-content: center;
+    padding: 0 8px;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-modal-backdrop {
+    backdrop-filter: none;
+  }
+}
